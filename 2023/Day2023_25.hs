@@ -1,9 +1,9 @@
 module Day2023_25 where
 
-import Data.List.Split (splitOn)
-import Utility.AOC ( shortestDistance )
-import Data.List (sortOn, nub)
 import qualified Data.HashMap.Strict as HM
+import Data.List (nub, sortOn)
+import Data.List.Split (splitOn)
+import Utility.AOC (shortestDistance)
 import Prelude hiding (init)
 
 main :: IO ()
@@ -15,31 +15,31 @@ main = do
     -- part 1
     print $ getGraphMultSize nodes graph
 
-    -- got the likely candidates for bridges using the below line, and disconnected the graph manually
-    --print $ mode $ map (uncurry (findShortestPaths graph)) $ take 200 c
+-- got the likely candidates for bridges using the below line, and disconnected the graph manually
+-- print $ mode $ map (uncurry (findShortestPaths graph)) $ take 200 c
 
-    -- part 2
-    -- gg!
+-- part 2
+-- gg!
 
 type Graph = HM.HashMap [Char] [([Char], Integer)]
 
 getGraph :: String -> Graph
-getGraph = graphFromEdges . concatMap ((\[a,bs] -> map (a,) $ splitOn " " bs) . splitOn ": ") . lines
+getGraph = graphFromEdges . concatMap ((\[a, bs] -> map (a,) $ splitOn " " bs) . splitOn ": ") . lines
 
 graphFromEdges :: [([Char], [Char])] -> Graph
-graphFromEdges = foldl (\acc (a,b) -> HM.insertWith (++) a [(b,1)] $ HM.insertWith (++) b [(a,1)] acc) HM.empty
+graphFromEdges = foldl (\acc (a, b) -> HM.insertWith (++) a [(b, 1)] $ HM.insertWith (++) b [(a, 1)] acc) HM.empty
 
 getNodes :: String -> [String]
-getNodes = nub . concatMap ((\[a,bs] -> a:splitOn " " bs) . splitOn ": ") . lines
+getNodes = nub . concatMap ((\[a, bs] -> a : splitOn " " bs) . splitOn ": ") . lines
 
-choose2 :: [a] -> [(a,a)]
-choose2 (x:xs) = map (x,) xs ++ choose2 xs
+choose2 :: [a] -> [(a, a)]
+choose2 (x : xs) = map (x,) xs ++ choose2 xs
 choose2 [] = []
 
-pairUp :: [[([String], Maybe Int)]] -> [(String,String)]
-pairUp = concat . concatMap (map (map (\(a,b) -> (min a b, max a b)) . (\x -> zip x $ tail x) . fst))
+pairUp :: [[([String], Maybe Int)]] -> [(String, String)]
+pairUp = concat . concatMap (map (map (\(a, b) -> (min a b, max a b)) . (\x -> zip x $ tail x) . fst))
 
-accumulate :: [(String,String)] -> HM.HashMap (String,String) Int
+accumulate :: [(String, String)] -> HM.HashMap (String, String) Int
 accumulate = foldr (\c acc -> HM.insertWith (+) c 1 acc) HM.empty
 
 mode :: [[([String], Maybe Int)]] -> [((String, String), Int)]
@@ -51,4 +51,4 @@ isDisconnected nodes graph = elem Nothing $ map (uncurry $ shortestDistance grap
 getGraphMultSize :: [String] -> Graph -> Int
 getGraphMultSize nodes graph =
     let oneHalf = length $ filter (/= Nothing) $ map (shortestDistance graph (head nodes)) nodes
-    in (length nodes - oneHalf)*oneHalf
+     in (length nodes - oneHalf) * oneHalf

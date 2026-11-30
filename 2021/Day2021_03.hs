@@ -1,7 +1,7 @@
 module Day2021_03 where
 
-import Data.List (transpose, sort, group, maximumBy, minimumBy)
 import Data.Function (on)
+import Data.List (group, maximumBy, minimumBy, sort, transpose)
 
 main :: IO ()
 main = do
@@ -16,27 +16,27 @@ main = do
 parse :: String -> [[Int]]
 parse = map (map (read . return)) . lines
 
-mode :: Ord a => [a] -> a
+mode :: (Ord a) => [a] -> a
 mode = head . maximumBy (compare `on` length) . group . sort
 
-unmode :: Ord a => [a] -> a
+unmode :: (Ord a) => [a] -> a
 unmode = head . minimumBy (compare `on` length) . group . sort
 
 binToDec :: [Int] -> Int
-binToDec = sum . zipWith (*) (map (2^) [0..]) . reverse
+binToDec = sum . zipWith (*) (map (2 ^) [0 ..]) . reverse
 
-filterOxygen :: Ord a => [[a]] -> Int -> [a]
+filterOxygen :: (Ord a) => [[a]] -> Int -> [a]
 filterOxygen ns i =
-    let m = mode (map (!!i) ns)
-        new = filter ((==m) . (!!i)) ns
-    in case new of
-        [a] -> a
-        as -> filterOxygen as (i+1)
+    let m = mode (map (!! i) ns)
+        new = filter ((== m) . (!! i)) ns
+     in case new of
+            [a] -> a
+            as -> filterOxygen as (i + 1)
 
-filterCO2 :: Ord a => [[a]] -> Int -> [a]
+filterCO2 :: (Ord a) => [[a]] -> Int -> [a]
 filterCO2 ns i =
-    let m = unmode (map (!!i) ns)
-        new = filter ((==m) . (!!i)) ns
-    in case new of
-        [a] -> a
-        as -> filterCO2 as (i+1)
+    let m = unmode (map (!! i) ns)
+        new = filter ((== m) . (!! i)) ns
+     in case new of
+            [a] -> a
+            as -> filterCO2 as (i + 1)

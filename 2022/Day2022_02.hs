@@ -20,8 +20,8 @@ read 'X' = R
 read 'Y' = P
 read 'Z' = S
 
-parse :: String -> [(Play,Play)]
-parse = map (\[a,b,c] -> (read a, read c)) . lines
+parse :: String -> [(Play, Play)]
+parse = map (\[a, b, c] -> (read a, read c)) . lines
 
 instance Ord Play where
     (<=) :: Play -> Play -> Bool
@@ -30,16 +30,18 @@ instance Ord Play where
     S <= R = True
     x <= y = x == y
 
-score :: (Play,Play) -> Int
-score (a,b)
+score :: (Play, Play) -> Int
+score (a, b)
     | a > b = 0 + e
     | a == b = 3 + e
     | a < b = 6 + e
-    where e = 1 + fromEnum b
+  where
+    e = 1 + fromEnum b
 
 score' :: (Play, Play) -> Int
-score' (a,b) = case b of
-    R -> 0 + ((e-1) `mod` 3) + 1
-    P -> 3 + ((e+0) `mod` 3) + 1
-    S -> 6 + ((e+1) `mod` 3) + 1
-    where e = fromEnum a
+score' (a, b) = case b of
+    R -> 0 + ((e - 1) `mod` 3) + 1
+    P -> 3 + ((e + 0) `mod` 3) + 1
+    S -> 6 + ((e + 1) `mod` 3) + 1
+  where
+    e = fromEnum a

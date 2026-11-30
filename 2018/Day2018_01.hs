@@ -1,6 +1,7 @@
 module Day2018_01 where
-import qualified Data.Set as S
+
 import Data.List (delete)
+import qualified Data.Set as S
 
 main :: IO ()
 main = do
@@ -10,6 +11,6 @@ main = do
     -- part 2
     print $ duplicate S.empty $ scanl (+) 0 $ cycle $ map (read . delete '+') $ lines contents
 
-duplicate finished (x:xs)
+duplicate finished (x : xs)
     | x `S.member` finished = x
     | otherwise = duplicate (S.insert x finished) xs

@@ -1,8 +1,9 @@
 module Day2017_12 where
+
 import qualified Data.HashMap.Strict as HM
-import Utility.AOC (floodFill)
 import Data.Maybe (fromJust)
 import qualified Data.Set as S
+import Utility.AOC (floodFill)
 
 main :: IO ()
 main = do
@@ -13,10 +14,10 @@ main = do
     print $ length $ groups $ HM.fromList $ map parse $ lines contents
 
 parse :: String -> (Int, [Int])
-parse line = let (a:_:ns) = words line in (read a,map (read . filter (/=',')) ns)
+parse line = let (a : _ : ns) = words line in (read a, map (read . filter (/= ',')) ns)
 
-groups network = if HM.null network then [] else g:groups newNetwork
-    where
-        root = fst $ head $ HM.toList network
-        g = floodFill (fromJust {-w-}. (`HM.lookup` network)) (S.singleton root) S.empty
-        newNetwork = HM.filterWithKey (\k _ -> k `S.notMember` g) network
+groups network = if HM.null network then [] else g : groups newNetwork
+  where
+    root = fst $ head $ HM.toList network
+    g = floodFill (fromJust {-w-} . (`HM.lookup` network)) (S.singleton root) S.empty
+    newNetwork = HM.filterWithKey (\k _ -> k `S.notMember` g) network

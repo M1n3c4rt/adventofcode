@@ -1,6 +1,6 @@
 module Day2024_01 where
 
-import Data.List ( sort, transpose )
+import Data.List (sort, transpose)
 
 main :: IO ()
 main = do
@@ -15,10 +15,10 @@ getNumbers :: String -> [Int]
 getNumbers s = map read $ words s :: [Int]
 
 f :: [[Int]] -> Int
-f [l1,l2] = sum $ map abs $ zipWith (-) (sort l1) (sort l2)
+f [l1, l2] = sum $ map abs $ zipWith (-) (sort l1) (sort l2)
 
 g :: [[Int]] -> Int
-g [l1,l2] = sum $ map (\x -> x * numAppearances x l2) l1
+g [l1, l2] = sum $ map (\x -> x * numAppearances x l2) l1
 
 numAppearances :: Int -> [Int] -> Int
 numAppearances n l = length [a | a <- l, a == n]

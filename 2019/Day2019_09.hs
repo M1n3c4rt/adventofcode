@@ -1,6 +1,6 @@
 module Day2019_09 where
 
-import Intcode ( parse, runC, getOutput ) 
+import Intcode (getOutput, parse, runC)
 
 main :: IO ()
 main = do

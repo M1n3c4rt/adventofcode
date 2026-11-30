@@ -1,4 +1,5 @@
 module Day2016_03 where
+
 import Data.List.Extra (chunksOf, transpose)
 
 main :: IO ()
@@ -10,4 +11,4 @@ main = do
     print $ length $ concatMap (filter isPossible . transpose) (chunksOf 3 $ map (map read . words) $ lines contents)
 
 isPossible :: [Int] -> Bool
-isPossible [a,b,c] = a + b > c && b + c > a && a + c > b
+isPossible [a, b, c] = a + b > c && b + c > a && a + c > b

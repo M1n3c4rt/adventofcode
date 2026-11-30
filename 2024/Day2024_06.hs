@@ -10,12 +10,12 @@ main = do
     print $ sum $ map (numAppearances "1234") grid
     -- part 2
     print $ length $ filter (any ('E' `elem`)) $ map (step . replGuard' (rotateCW $ lines contents)) $ genLists' $ rotateCCW grid
-    
+
 replaceX :: String -> String
-replaceX (s:ss)
-    | all (`notElem` (s:ss)) "^BCD" = s:ss
-    | s `elem` "#1234." = s:replaceX ss
-    | (s `elem` "^BCD") && not (null ss) && (head ss == '#') = s:ss
+replaceX (s : ss)
+    | all (`notElem` (s : ss)) "^BCD" = s : ss
+    | s `elem` "#1234." = s : replaceX ss
+    | (s `elem` "^BCD") && not (null ss) && (head ss == '#') = s : ss
     | (s `elem` "^") && not (null ss) && (head ss == '.') = "1" ++ replaceX ("^" ++ tail ss)
     | (s `elem` "^") && not (null ss) && (head ss == '1') = "1" ++ replaceX ("B" ++ tail ss)
     | (s `elem` "^") && not (null ss) && (head ss == '2') = "1" ++ replaceX ("C" ++ tail ss)
@@ -54,27 +54,27 @@ numAppearances :: String -> String -> Int
 numAppearances n l = length [a | a <- l, a `elem` n]
 
 genLists :: String -> [String]
-genLists (s:ss)
-    | s `elem` "1234" = ('#':removeX ss):map ('.':) (genLists ss)
-    | otherwise = map (s:) $ genLists ss
+genLists (s : ss)
+    | s `elem` "1234" = ('#' : removeX ss) : map ('.' :) (genLists ss)
+    | otherwise = map (s :) $ genLists ss
 genLists "" = [""]
 
 genLists' :: [[Char]] -> [[[Char]]]
-genLists' (l:ls) = map (:map removeX ls) (init $ genLists l) ++ map (removeX l:) (genLists' ls)
+genLists' (l : ls) = map (: map removeX ls) (init $ genLists l) ++ map (removeX l :) (genLists' ls)
 genLists' [] = [[]]
 
 replGuard :: [Char] -> [Char] -> [Char]
-replGuard (x:xs) (y:ys)
-    | '^' == x = '^':ys
-    | otherwise = y:replGuard xs ys
+replGuard (x : xs) (y : ys)
+    | '^' == x = '^' : ys
+    | otherwise = y : replGuard xs ys
 
 replGuard' :: [[Char]] -> [[Char]] -> [[Char]]
-replGuard' (p:ps) (q:qs)
-    | '^' `elem` p = replGuard p q:qs
-    | otherwise = q:replGuard' ps qs
+replGuard' (p : ps) (q : qs)
+    | '^' `elem` p = replGuard p q : qs
+    | otherwise = q : replGuard' ps qs
 
 removeX :: [Char] -> [Char]
-removeX (s:ss)
-    | s `elem` "1234" = '.':removeX ss
-    | otherwise = s:removeX ss
+removeX (s : ss)
+    | s `elem` "1234" = '.' : removeX ss
+    | otherwise = s : removeX ss
 removeX [] = []

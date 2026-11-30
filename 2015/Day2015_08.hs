@@ -1,6 +1,7 @@
 module Day2015_08 where
-import Numeric (readHex)
+
 import Data.Char (chr)
+import Numeric (readHex)
 
 main :: IO ()
 main = do
@@ -11,14 +12,14 @@ main = do
     print $ sum $ map (\x -> 2 + length (unreduce x) - length x) $ lines contents
 
 reduce :: String -> String
-reduce ('\\':'\\':s) = '\\':reduce s
-reduce ('\\':'"':s) = '"':reduce s
-reduce ('\\':'x':a:b:s) = chr (fst $ head $ readHex [a,b]):reduce s
-reduce (x:s) = x : reduce s
+reduce ('\\' : '\\' : s) = '\\' : reduce s
+reduce ('\\' : '"' : s) = '"' : reduce s
+reduce ('\\' : 'x' : a : b : s) = chr (fst $ head $ readHex [a, b]) : reduce s
+reduce (x : s) = x : reduce s
 reduce [] = []
 
 unreduce :: String -> String
-unreduce ('\\':s) = "\\\\" ++ unreduce s
-unreduce ('"':s) = "\\\"" ++ unreduce s
-unreduce (x:s) = x : unreduce s
+unreduce ('\\' : s) = "\\\\" ++ unreduce s
+unreduce ('"' : s) = "\\\"" ++ unreduce s
+unreduce (x : s) = x : unreduce s
 unreduce [] = []

@@ -1,5 +1,6 @@
 module Day2017_24 where
-import Data.List.Extra (splitOn, delete, maximumOn)
+
+import Data.List.Extra (delete, maximumOn, splitOn)
 
 main :: IO ()
 main = do
@@ -18,6 +19,6 @@ parse = map read . splitOn "/"
 
 allBridges start remaining
     | null candidates = [[]]
-    | otherwise = concatMap (\c -> map (c:) $ allBridges (head $ delete start c) (delete c remaining)) candidates
-    where
-        candidates = filter (start `elem`) remaining
+    | otherwise = concatMap (\c -> map (c :) $ allBridges (head $ delete start c) (delete c remaining)) candidates
+  where
+    candidates = filter (start `elem`) remaining

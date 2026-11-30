@@ -1,10 +1,11 @@
 module Day2017_14 where
+
+import qualified Data.HashMap.Strict as HM
+import qualified Data.Set as S
 import Day2017_10 (knotHash)
+import Day2017_12 (groups)
 import Numeric (readHex, showBin)
 import Utility.AOC (enumerateFilterSet, neighbours4)
-import qualified Data.Set as S
-import qualified Data.HashMap.Strict as HM
-import Day2017_12 (groups)
 
 main :: IO ()
 main = do
@@ -18,11 +19,12 @@ main = do
 
 toBin :: Char -> [Char]
 toBin c = pad $ showBin (fst $ head $ readHex [c]) ""
-    where pad x = replicate (4 - length x) '0' ++ x
+  where
+    pad x = replicate (4 - length x) '0' ++ x
 
-grid :: String -> S.Set (Int,Int)
-grid cs = enumerateFilterSet (=='1') $ unlines $ map (concatMap toBin . knotHash . ((cs++"-")++) . show) [0..127]
+grid :: String -> S.Set (Int, Int)
+grid cs = enumerateFilterSet (== '1') $ unlines $ map (concatMap toBin . knotHash . ((cs ++ "-") ++) . show) [0 .. 127]
 
 toNetwork s = HM.fromList $ S.toList $ S.map helper s
-    where
-        helper p = (p,filter (`S.member` s) $ neighbours4 p)
+  where
+    helper p = (p, filter (`S.member` s) $ neighbours4 p)

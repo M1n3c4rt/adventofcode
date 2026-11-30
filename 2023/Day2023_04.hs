@@ -10,15 +10,15 @@ main = do
     -- part 2
     print $ sum $ processCards (repeat 1) $ map (getWin . parseLine) $ lines contents
 
-parseLine :: String -> ([Int],[Int])
-parseLine = (\[a,b] -> (a,b)) . map (map read . words) . splitOn "|" . tail . dropWhile (/=':')
+parseLine :: String -> ([Int], [Int])
+parseLine = (\[a, b] -> (a, b)) . map (map read . words) . splitOn "|" . tail . dropWhile (/= ':')
 
-getWin :: ([Int],[Int]) -> Int
-getWin (w,y) = length $ filter (`elem` w) y
+getWin :: ([Int], [Int]) -> Int
+getWin (w, y) = length $ filter (`elem` w) y
 
 processCards :: [Int] -> [Int] -> [Int]
-processCards (c:cards) (w:wins) = c:processCards (zipWith (+) (replicate w c ++ repeat 0) cards) wins
+processCards (c : cards) (w : wins) = c : processCards (zipWith (+) (replicate w c ++ repeat 0) cards) wins
 processCards cards [] = []
 
 double :: Int -> Int
-double n = floor $ 2**(fromIntegral n-1)
+double n = floor $ 2 ** (fromIntegral n - 1)

@@ -13,15 +13,16 @@ main = do
     print $ sum $ fromJust $ mapM (fmap toOrd . findCommonThree) $ takeThrees $ lines contents
 
 findCommon :: String -> Maybe Char
-findCommon s = let (a,b) = splitAt (length s `div` 2) s in
-    find (`elem` b) a
+findCommon s =
+    let (a, b) = splitAt (length s `div` 2) s
+     in find (`elem` b) a
 
-findCommonThree :: (String,String,String) -> Maybe Char
-findCommonThree (a,b,c) = find (\x -> x `elem` b && x `elem` c) a
+findCommonThree :: (String, String, String) -> Maybe Char
+findCommonThree (a, b, c) = find (\x -> x `elem` b && x `elem` c) a
 
 takeThrees :: [c] -> [(c, c, c)]
 takeThrees [] = []
-takeThrees (x:y:z:zs) = (x,y,z):takeThrees zs
+takeThrees (x : y : z : zs) = (x, y, z) : takeThrees zs
 
 toOrd :: Char -> Int
 toOrd c

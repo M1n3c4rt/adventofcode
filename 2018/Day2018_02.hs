@@ -1,4 +1,5 @@
 module Day2018_02 where
+
 import Data.List (group, sort)
 
 main :: IO ()
@@ -11,15 +12,15 @@ main = do
     putStrLn $ uncurry split $ head $ filter (uncurry validate) $ choose $ lines contents
 
 validate :: String -> String -> Bool
-validate (x:xs) (y:ys)
+validate (x : xs) (y : ys)
     | x /= y = xs == ys
     | x == y = validate xs ys
 validate [] [] = False
 
-choose (x:xs) = map (x,) xs ++ choose xs
+choose (x : xs) = map (x,) xs ++ choose xs
 choose [] = []
 
-split (x:xs) (y:ys)
+split (x : xs) (y : ys)
     | x /= y = split xs ys
     | x == y = x : split xs ys
 split [] [] = []

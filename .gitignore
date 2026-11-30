@@ -9,4 +9,5 @@ dist-newstyle
 main
 *.zip
 glpk-hs
+disjoint-containers
 cabal.project

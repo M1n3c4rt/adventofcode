@@ -8,15 +8,15 @@ main = do
         offset = read $ concatMap show $ take 7 ns
         ns' = concat $ replicate 10000 ns
     -- part 1
-    putStrLn $ concatMap show $ take 8 $ (!!100) $ iterate (multiplyV (genModMatrix (length ns))) ns
+    putStrLn $ concatMap show $ take 8 $ (!! 100) $ iterate (multiplyV (genModMatrix (length ns))) ns
     -- part 2
-    putStrLn $ concatMap show $ take 8 $ (!!100) $ iterate nextEntries $ drop offset ns'
+    putStrLn $ concatMap show $ take 8 $ (!! 100) $ iterate nextEntries $ drop offset ns'
 
 parse :: String -> [Int]
 parse = map (read . pure)
 
 genModMatrix :: Int -> [[Int]]
-genModMatrix n = take n $ map (\x -> take n $ tail $ cycle $ replicate x 0 ++ replicate x 1 ++ replicate x 0 ++ replicate x (-1)) [1..]
+genModMatrix n = take n $ map (\x -> take n $ tail $ cycle $ replicate x 0 ++ replicate x 1 ++ replicate x 0 ++ replicate x (-1)) [1 ..]
 
 multiplyV :: [[Int]] -> [Int] -> [Int]
 multiplyV m v = map ((`mod` 10) . abs . sum . zipWith (*) v) m

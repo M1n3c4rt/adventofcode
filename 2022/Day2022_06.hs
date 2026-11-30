@@ -11,7 +11,8 @@ main = do
     print $ firstMarker 14 contents
 
 firstMarker :: Int -> String -> Int
-firstMarker n s@(c:cs)
+firstMarker n s@(c : cs)
     | nub packet == packet = n
     | otherwise = 1 + firstMarker n cs
-    where packet = take n s
+  where
+    packet = take n s

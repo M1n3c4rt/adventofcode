@@ -10,8 +10,8 @@ main = do
     -- part 2
     print $ sum $ map (power . parse) $ lines contents
 
-data Cubes a = Red a | Blue a | Green a deriving Show
-data Color = R | B | G deriving (Show,Eq)
+data Cubes a = Red a | Blue a | Green a deriving (Show)
+data Color = R | B | G deriving (Show, Eq)
 
 comp :: Cubes Int -> Bool
 comp (Red a) = a <= 12
@@ -31,13 +31,13 @@ getNum c = case c of
     Green a -> a
 
 power :: [[Cubes Int]] -> Int
-power cs = product $ map ((maximum . map getNum) . (\c -> concatMap (filter (\x -> color x == c)) cs)) [R,G,B]
+power cs = product $ map ((maximum . map getNum) . (\c -> concatMap (filter (\x -> color x == c)) cs)) [R, G, B]
 
 isValid :: [[Cubes Int]] -> Bool
 isValid = all (all comp)
 
 getValidIDs :: [[[Cubes Int]]] -> [Int]
-getValidIDs ls = map fst . filter (isValid . snd) $ zip [1..] ls
+getValidIDs ls = map fst . filter (isValid . snd) $ zip [1 ..] ls
 
 parse :: [Char] -> [[Cubes Int]]
 parse line = map (map (subparse . tail) . splitOn ",") (splitOn ";" $ tail $ dropWhile (/= ':') line)
@@ -47,4 +47,5 @@ subparse s
     | b == "red" = Red n
     | b == "blue" = Blue n
     | b == "green" = Green n
-    where [a,b] = splitOn " " s; n = read a
+  where
+    [a, b] = splitOn " " s; n = read a

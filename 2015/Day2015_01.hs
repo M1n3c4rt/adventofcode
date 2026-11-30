@@ -6,7 +6,7 @@ main = do
     -- part 1
     print $ foldl elevator 0 contents
     -- part 2
-    print $ length $ takeWhile (>=0) $ scanl elevator 0 contents
+    print $ length $ takeWhile (>= 0) $ scanl elevator 0 contents
 
 elevator acc ')' = -1 + acc
 elevator acc '(' = 1 + acc

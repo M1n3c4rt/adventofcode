@@ -1,4 +1,5 @@
 module Day2017_04 where
+
 import Data.List (nub, sort)
 
 main :: IO ()

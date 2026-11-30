@@ -1,6 +1,6 @@
 module Day2024_02 where
 
-import Data.List ( sort )
+import Data.List (sort)
 
 main :: IO ()
 main = do
@@ -9,7 +9,7 @@ main = do
     print $ foldl (flip ((+) . fromEnum)) 0 $ map (getSafe . getNumbers) (lines contents)
     -- part 2
     print $ foldl (flip ((+) . fromEnum)) 0 $ map (damp . getNumbers) (lines contents)
-    
+
 getNumbers :: String -> [Int]
 getNumbers s = map read $ words s :: [Int]
 
@@ -23,8 +23,8 @@ checkOrder :: [Int] -> Bool
 checkOrder l = (l == sort l) || (reverse l == sort l)
 
 getDiff :: [Int] -> [Int]
-getDiff l = tail $ map abs $ zipWith (-) l $ head l:l
+getDiff l = tail $ map abs $ zipWith (-) l $ head l : l
 
 genLists :: [Int] -> [[Int]]
 genLists [] = []
-genLists (x:xs) = xs:map (x:) (genLists xs)
+genLists (x : xs) = xs : map (x :) (genLists xs)

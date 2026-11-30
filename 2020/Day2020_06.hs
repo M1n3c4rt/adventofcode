@@ -1,7 +1,7 @@
 module Day2020_06 where
 
+import Data.List (intersect, nub)
 import Data.List.Split (splitOn)
-import Data.List (nub, intersect)
 
 main :: IO ()
 main = do
@@ -10,4 +10,4 @@ main = do
     -- part 1
     resolve concat
     -- part 2
-    resolve $ foldr intersect ['a'..'z']
+    resolve $ foldr intersect ['a' .. 'z']

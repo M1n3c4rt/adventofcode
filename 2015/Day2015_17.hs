@@ -1,7 +1,8 @@
 module Day2015_17 where
+
 import Data.List (sortOn)
-import Data.Ord (Down(Down))
 import Data.List.Extra (groupOn)
+import Data.Ord (Down (Down))
 
 main :: IO ()
 main = do
@@ -13,5 +14,6 @@ main = do
 
 combos :: [Int] -> Int -> [[Int]]
 combos containers 0 = [[]]
-combos containers n = let as = init $ scanr (:) [] $ dropWhile (>n) $ sortOn Down containers in
-        concatMap (\(n':ns) -> map (n':) $ combos ns (n-n')) as
+combos containers n =
+    let as = init $ scanr (:) [] $ dropWhile (> n) $ sortOn Down containers
+     in concatMap (\(n' : ns) -> map (n' :) $ combos ns (n - n')) as

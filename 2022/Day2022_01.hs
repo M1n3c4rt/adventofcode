@@ -1,7 +1,7 @@
 module Day2022_01 where
 
-import Data.List.Split (splitOn)
 import Data.List (sortBy)
+import Data.List.Split (splitOn)
 
 main :: IO ()
 main = do

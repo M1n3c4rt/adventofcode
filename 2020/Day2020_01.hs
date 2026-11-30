@@ -11,11 +11,11 @@ main = do
     print $ findProduct2 2020 $ map read $ lines contents
 
 findProduct :: (Eq t, Num t) => t -> [t] -> Maybe t
-findProduct n (l:ls) =
-    if (n-l) `elem` ls then Just (l*(n-l)) else findProduct n ls
+findProduct n (l : ls) =
+    if (n - l) `elem` ls then Just (l * (n - l)) else findProduct n ls
 findProduct n [] = Nothing
 
 findProduct2 :: (Eq t, Num t, Show t) => t -> [t] -> t
-findProduct2 n (l:ls) = case findProduct (n-l) ls of
-    Just k -> l*k
+findProduct2 n (l : ls) = case findProduct (n - l) ls of
+    Just k -> l * k
     Nothing -> findProduct2 n ls

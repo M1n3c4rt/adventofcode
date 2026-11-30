@@ -1,5 +1,6 @@
 module Day2025_02 where
-import Data.List.Extra (splitOn, chunksOf, nub)
+
+import Data.List.Extra (chunksOf, nub, splitOn)
 
 main :: IO ()
 main = do
@@ -13,7 +14,7 @@ invalid :: String -> Bool
 invalid s = take (length s `div` 2) s == drop (length s `div` 2) s
 
 invalid' :: String -> Bool
-invalid' s = any (\k -> (==1) $ length $ nub $ chunksOf (length s `div` k) s) [2..length s `div` 2]
+invalid' s = any (\k -> (== 1) $ length $ nub $ chunksOf (length s `div` k) s) [2 .. length s `div` 2]
 
 solveWith :: (String -> Bool) -> [Char] -> Int
-solveWith f contents = sum $ concatMap (filter (f . show) . (\[a,b] -> [read a..read b]) . splitOn "-") (splitOn "," contents)
+solveWith f contents = sum $ concatMap (filter (f . show) . (\[a, b] -> [read a .. read b]) . splitOn "-") (splitOn "," contents)

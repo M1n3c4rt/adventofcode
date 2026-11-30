@@ -1,6 +1,7 @@
 module Day2016_06 where
-import Data.List (sort, group, sortOn, transpose)
-import Data.Ord (Down(Down))
+
+import Data.List (group, sort, sortOn, transpose)
+import Data.Ord (Down (Down))
 
 main :: IO ()
 main = do
@@ -10,8 +11,8 @@ main = do
     -- part 2
     putStrLn $ map mode' $ transpose $ lines contents
 
-mode :: Ord a => [a] -> a
+mode :: (Ord a) => [a] -> a
 mode = head . head . sortOn (Down . length) . group . sort
 
-mode' :: Ord a => [a] -> a
+mode' :: (Ord a) => [a] -> a
 mode' = head . head . sortOn length . group . sort

@@ -1,8 +1,8 @@
 module Day2016_02 where
 
-import Utility.AOC
 import qualified Data.HashMap.Strict as HM
 import Data.Maybe (fromJust, fromMaybe)
+import Utility.AOC
 
 main :: IO ()
 main = do
@@ -20,15 +20,15 @@ toDir c = case c of
     'D' -> 0 :+ 1
 
 move :: Char -> ComplexL1 Int -> Char
-move current d = fromMaybe current $ (`HM.lookup` m') $ (+d) $ fromJust $ HM.lookup current m
-    where
-        l = enumerate' "123\n456\n789"
-        m = HM.fromList $ map (\(a,b) -> (b,uncurry (:+) a)) l
-        m' = HM.mapKeys (uncurry (:+)) $ HM.fromList l
+move current d = fromMaybe current $ (`HM.lookup` m') $ (+ d) $ fromJust $ HM.lookup current m
+  where
+    l = enumerate' "123\n456\n789"
+    m = HM.fromList $ map (\(a, b) -> (b, uncurry (:+) a)) l
+    m' = HM.mapKeys (uncurry (:+)) $ HM.fromList l
 
 move' :: Char -> ComplexL1 Int -> Char
-move' current d = fromMaybe current $ (`HM.lookup` m') $ (+d) $ fromJust $ HM.lookup current m
-    where
-        l = enumerate' "  1  \n 234 \n56789\n ABC \n  D  "
-        m = HM.fromList $ filter ((/=' ') . fst) $ map (\(a,b) -> (b,uncurry (:+) a)) l
-        m' = HM.filter (/=' ') $ HM.mapKeys (uncurry (:+)) $ HM.fromList l
+move' current d = fromMaybe current $ (`HM.lookup` m') $ (+ d) $ fromJust $ HM.lookup current m
+  where
+    l = enumerate' "  1  \n 234 \n56789\n ABC \n  D  "
+    m = HM.fromList $ filter ((/= ' ') . fst) $ map (\(a, b) -> (b, uncurry (:+) a)) l
+    m' = HM.filter (/= ' ') $ HM.mapKeys (uncurry (:+)) $ HM.fromList l

@@ -1,6 +1,6 @@
 module Day2024_03 where
 
-import Data.List.Split ( splitOn )
+import Data.List.Split (splitOn)
 
 main :: IO ()
 main = do
@@ -9,11 +9,11 @@ main = do
     print $ sum $ map getTwoDigits $ mulsplit contents
     -- part 2
     print $ sum $ map getTwoDigits $ mulsplit $ spl contents
-    
+
 getNumbers :: String -> [Int]
 getNumbers s = map read $ words s :: [Int]
 spl :: String -> String
-spl s = concatMap (head . splitOn "don't()") $ splitOn "do()" $ "do()"++s
+spl s = concatMap (head . splitOn "don't()") $ splitOn "do()" $ "do()" ++ s
 
 mulsplit :: String -> [String]
 mulsplit = splitOn "mul("
@@ -25,13 +25,13 @@ getTwoDigits s
     | otherwise = 0
 
 getDigit :: String -> String
-getDigit (s:ss)
+getDigit (s : ss)
     | s `elem` "0123456789" = s : getDigit ss
-    | otherwise             = ""
+    | otherwise = ""
 getDigit "" = ""
 
 removeDigit :: String -> String
-removeDigit (s:ss)
+removeDigit (s : ss)
     | s `elem` "0123456789" = removeDigit ss
-    | otherwise             = s:ss
+    | otherwise = s : ss
 removeDigit "" = ""
