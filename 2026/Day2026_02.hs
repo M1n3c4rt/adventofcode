@@ -1,26 +1,28 @@
 module Day2026_02 where
 
-import Data.List (delete)
-import Data.List.Extra (maximumOn)
+import Data.List (group, sortOn, transpose)
+import Data.Ord (Down (Down))
 
 main :: IO ()
 main = do
     contents <- readFile "/home/miney/code/haskell/adventofcode/2026/02.txt"
+    let parsed = map f $ head $ lines contents
     -- part 1
-    print $ sum $ run [] road $ head $ lines contents
+    print $ sum $ map smod $ sub parsed
 
     -- part 2
-    print $ sum $ maxRun [] road $ head $ lines contents
+    print $ (\[as, bs] -> sum (map smod (sub as)) + sum bs) $ transpose $ map (\x -> [head x, 6 * (length x - 1)]) $ group $ sortOn Down parsed
 
-road = cycle "roygbv"
+smod :: Int -> Int
+smod n = ((n - 1) `mod` 6) + 1
 
-run acc (r : rs) (c : prog) = let (a, b) = span (/= c) rs in run (length (r : a) : acc) b prog
-run acc r [] = acc
+sub :: [Int] -> [Int]
+sub x = zipWith (-) x (0 : x)
 
-oneRun (r : rs) c = let (a, _) = span (/= c) rs in length (r : a)
-
-maxRun acc r [] = acc
-maxRun acc (r : rs) prog =
-    let c = maximumOn (oneRun (r : rs)) prog
-        (a, b) = span (/= c) rs
-     in maxRun (length (r : a) : acc) b (delete c prog)
+f :: Char -> Int
+f 'o' = 1
+f 'y' = 2
+f 'g' = 3
+f 'b' = 4
+f 'v' = 5
+f 'r' = 6
