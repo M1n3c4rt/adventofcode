@@ -1,7 +1,7 @@
 module Day2026_03 where
 
 import qualified Data.Set as S
-import Utility.AOC (choose, enumerateFilter, permute)
+import Utility.AOC (choose, enumerateFilter)
 
 main :: IO ()
 main = do
