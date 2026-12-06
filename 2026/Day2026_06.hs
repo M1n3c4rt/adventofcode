@@ -13,7 +13,7 @@ main = do
     -- part 1
     print $ head $ HM.keys a
 
-    -- part 2
+    -- part 2 (need to extract answer manually)
     print $ check (foldl expand (start b) sol) (HM.fromListWith (++) (concatMap parse (lines contents)))
     print $ map (`HM.lookup` (foldl expand (start b) sol)) [1, 2, 3, 2026]
 
