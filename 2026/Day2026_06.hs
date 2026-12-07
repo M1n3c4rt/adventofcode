@@ -1,7 +1,7 @@
 module Day2026_06 where
 
 import qualified Data.HashMap.Strict as HM
-import Data.List (genericLength, sortOn, transpose)
+import Data.List (genericLength, sortOn)
 import Data.Maybe (fromJust)
 import qualified Data.Set as S
 import Utility.AOC (numbers', shortestDistance, shortestPaths)
