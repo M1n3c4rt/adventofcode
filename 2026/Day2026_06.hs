@@ -10,13 +10,13 @@ main :: IO ()
 main = do
     contents <- readFile "/home/miney/code/haskell/adventofcode/2026/06.txt"
     let m = HM.map (map (,1)) $ HM.fromListWith (++) $ concatMap parse $ lines contents
-    let corners = HM.keys $ HM.filter ((== 2) . length) m
+        corners = HM.keys $ HM.filter ((== 2) . length) m
     -- part 1
     print $ head $ S.toList $ last $ strips m S.empty $ S.fromList corners
 
     -- part 2
     let ps = sortOn (\(n, _) -> fromJust $ shortestDistance m n 2026) $ zip [1, 2, 3] [(47, 30), (29, 59), (56, 35)]
-    let dists = map (\(n, c) -> let (Just k, ls) = shortestPaths m n 2026 in reach c k (unchoose (genericLength ls) k)) ps
+        dists = map (\(n, c) -> let (Just k, ls) = shortestPaths m n 2026 in reach c k (unchoose (genericLength ls) k)) ps
     putStrLn $ tail $ init $ show $ head $ S.toList $ head $ filter ((== 1) . S.size) $ scanl1 S.intersection dists
 
 parse :: String -> [(Integer, [Integer])]

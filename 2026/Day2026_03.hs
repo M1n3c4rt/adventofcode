@@ -7,8 +7,8 @@ main :: IO ()
 main = do
     contents <- readFile "/home/miney/code/haskell/adventofcode/2026/03.txt"
     let l = enumerateFilter (== '#') contents
-    let s = S.fromList l
-    let sol = filter (\[a, b] -> all (`S.member` s) (genSquare a b)) $ choose 2 l
+        s = S.fromList l
+        sol = filter (\[a, b] -> all (`S.member` s) (genSquare a b)) $ choose 2 l
     -- part 1
     print $ (`div` 2) $ length $ filter (\[a, b] -> inLine a b) sol
 
