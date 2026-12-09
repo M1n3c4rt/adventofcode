@@ -7,8 +7,10 @@ import qualified Data.HashMap.Strict as HM
 import Data.List (sort)
 import Data.Maybe (fromJust, isJust, isNothing, listToMaybe, mapMaybe)
 import qualified Data.Set as S
-import Debug.Trace (trace)
-import Utility.AOC (enumerateHM, neighbours4, prettyPrintHM)
+
+import Utility.AOC (enumerateHM, neighbours4 {-, prettyPrintHM-}, traceSleep)
+
+-- import Debug.Trace (trace)
 
 main :: IO ()
 main = do
@@ -19,8 +21,6 @@ main = do
 
     -- part 2
     print $ sum $ HM.mapWithKey posFac $ fromJust $ backtrack (HM.size $ HM.filter (/= Just []) m) (clumps $ HM.keys $ HM.filter isNothing m) m
-
--- print $ cyc S.empty (0, 0) $ HM.mapWithKey toGraph $ enumerateHM contents
 
 toGraph :: (Int, Int) -> Char -> Maybe [(Int, Int)]
 toGraph (x, y) c = case c of
@@ -34,7 +34,7 @@ toGraph (x, y) c = case c of
     '.' -> Nothing
 
 resolve :: HM.HashMap (Int, Int) (Maybe [(Int, Int)]) -> HM.HashMap (Int, Int) (Maybe [(Int, Int)])
-resolve m = HM.mapWithKey helper m
+resolve m = traceSleep 10000 $ traceGrid m $ HM.mapWithKey helper m
   where
     helper :: (Int, Int) -> Maybe [(Int, Int)] -> Maybe [(Int, Int)]
     helper (x, y) Nothing = case (filter ((\case Just (Just cs) -> (x, y) `elem` cs; _ -> False) . (`HM.lookup` m)) ns, filter ((\case Just Nothing -> True; _ -> False) . (`HM.lookup` m)) ns) of
@@ -60,7 +60,39 @@ posFac (x, y) (Just ns) =
         [(-1, 0), (0, -1)] -> 13
         s -> error $ show s
 
-toChar _ Nothing = '█'
+clumps :: [(Int, Int)] -> [(Int, Int)]
+clumps = concat . DS.toLists . foldr helper DS.empty
+  where
+    helper :: (Int, Int) -> DS.DisjointSet (Int, Int) -> DS.DisjointSet (Int, Int)
+    helper c acc = case filter (\c' -> isJust $ DS.representative c' acc) $ neighbours4 c of
+        [] -> DS.insert c acc
+        cs -> foldr (DS.union c) acc cs
+
+cyc :: S.Set (Int, Int) -> (Int, Int) -> HM.HashMap (Int, Int) (Maybe [(Int, Int)]) -> Maybe Int
+cyc visited c m = case HM.lookup c m of
+    Just (Just cs) -> case filter (`S.notMember` visited) cs of v : _ -> (\case Just n -> Just (n + 1); x -> x) $ cyc (S.insert c visited) v m; [] -> Just 1
+    Just Nothing -> Nothing
+
+valid c m = case HM.lookup c m of
+    Just (Just cs) ->
+        all
+            ( \c' -> case HM.lookup c' m of
+                Nothing -> c' `notElem` cs
+                Just Nothing -> True
+                Just (Just cs') -> (c' `elem` cs) == (c `elem` cs')
+            )
+            $ neighbours4 c
+    _ -> False
+
+backtrack :: Int -> [(Int, Int)] -> HM.HashMap (Int, Int) (Maybe [(Int, Int)]) -> Maybe (HM.HashMap (Int, Int) (Maybe [(Int, Int)]))
+backtrack s [] m = traceGrid m $ Just m
+backtrack s (b : blanks) m = traceGrid m $ case ms of
+    [] -> Nothing
+    _ -> listToMaybe $ mapMaybe (backtrack s blanks) ms
+  where
+    ms = filter (\m' -> valid b m' && elem (cyc S.empty b m') [Nothing, Just s]) $ map (\c -> HM.insert b (toGraph b c) m) ['|', '-', 'F', '7', 'L', 'J']
+
+toChar _ Nothing = ' '
 toChar (x, y) (Just ns) =
     case sort (map (\(x', y') -> (x' - x, y' - y)) ns) of
         [] -> ' '
@@ -72,33 +104,5 @@ toChar (x, y) (Just ns) =
         [(-1, 0), (0, -1)] -> '┘'
         s -> error $ show s
 
-data Cyc = Invalid | Open | Cycle Int deriving (Show, Eq)
-cyc :: S.Set (Int, Int) -> (Int, Int) -> HM.HashMap (Int, Int) (Maybe [(Int, Int)]) -> Cyc
-cyc visited c m = case HM.lookup c m of
-    Just (Just cs) ->
-        if all
-            ( \c' ->
-                (c' `elem` cs)
-                    == (\case Nothing -> False; Just Nothing -> c' `elem` cs; Just (Just cs') -> c `elem` cs') (HM.lookup c' m)
-            )
-            (neighbours4 c)
-            then case filter (`S.notMember` visited) cs of v : _ -> (\case Cycle n -> Cycle (n + 1); x -> x) $ cyc (S.insert c visited) v m; [] -> Cycle 1
-            else Invalid
-    Just Nothing -> Open
-    Nothing -> Invalid
-
-backtrack :: Int -> [(Int, Int)] -> HM.HashMap (Int, Int) (Maybe [(Int, Int)]) -> Maybe (HM.HashMap (Int, Int) (Maybe [(Int, Int)]))
-backtrack s [] m = Just m
-backtrack s (b : blanks) m = case ms of
-    [] -> Nothing
-    _ -> listToMaybe $ mapMaybe (backtrack s blanks) ms
-  where
-    ms = map (stop . iterate resolve) $ filter ((`elem` [Open, Cycle s]) . cyc S.empty b) $ map (\c -> HM.insert b (toGraph b c) m) ['|', '-', 'F', '7', 'L', 'J']
-
-clumps :: [(Int, Int)] -> [(Int, Int)]
-clumps = concat . DS.toLists . foldr helper DS.empty
-  where
-    helper :: (Int, Int) -> DS.DisjointSet (Int, Int) -> DS.DisjointSet (Int, Int)
-    helper c acc = case filter (\c' -> isJust $ DS.representative c' acc) $ neighbours4 c of
-        [] -> DS.insert c acc
-        cs -> foldr (DS.union c) acc cs
+-- uncomment this for a visual!
+traceGrid m = id -- trace (prettyPrintHM $ HM.mapKeys (\(x, y) -> (x, -y)) $ HM.mapWithKey toChar m)
