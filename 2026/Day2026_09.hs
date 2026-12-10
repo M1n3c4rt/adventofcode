@@ -8,7 +8,7 @@ import Data.List (sort)
 import Data.Maybe (fromJust, isJust, isNothing, listToMaybe, mapMaybe)
 import qualified Data.Set as S
 
-import Utility.AOC (enumerateHM, neighbours4 {-, prettyPrintHM-}, traceSleep)
+import Utility.AOC (enumerateHM, neighbours4 {-, prettyPrintHM-})
 
 -- import Debug.Trace (trace)
 
@@ -34,7 +34,7 @@ toGraph (x, y) c = case c of
     '.' -> Nothing
 
 resolve :: HM.HashMap (Int, Int) (Maybe [(Int, Int)]) -> HM.HashMap (Int, Int) (Maybe [(Int, Int)])
-resolve m = traceSleep 10000 $ traceGrid m $ HM.mapWithKey helper m
+resolve m = traceGrid m $ HM.mapWithKey helper m
   where
     helper :: (Int, Int) -> Maybe [(Int, Int)] -> Maybe [(Int, Int)]
     helper (x, y) Nothing = case (filter ((\case Just (Just cs) -> (x, y) `elem` cs; _ -> False) . (`HM.lookup` m)) ns, filter ((\case Just Nothing -> True; _ -> False) . (`HM.lookup` m)) ns) of
